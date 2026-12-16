@@ -1,6 +1,6 @@
 use serde::Deserialize;
-use worker::{Fetch, Method, Request, Response, RouteContext};
 use worker::kv::KvStore;
+use worker::{Fetch, Method, Request, Response, RouteContext};
 
 use crate::{kv, models::RosterPlayer};
 
@@ -29,8 +29,7 @@ struct MlbPosition {
 
 pub async fn fetch_cached(kv_store: &KvStore, team_id: u32) -> worker::Result<Vec<RosterPlayer>> {
     if let Some(cached) = kv::get_roster_cached(kv_store, team_id).await? {
-        return serde_json::from_str(&cached)
-            .map_err(|e| worker::Error::RustError(e.to_string()));
+        return serde_json::from_str(&cached).map_err(|e| worker::Error::RustError(e.to_string()));
     }
 
     let url = format!(
@@ -51,8 +50,8 @@ pub async fn fetch_cached(kv_store: &KvStore, team_id: u32) -> worker::Result<Ve
         })
         .collect();
 
-    let json = serde_json::to_string(&players)
-        .map_err(|e| worker::Error::RustError(e.to_string()))?;
+    let json =
+        serde_json::to_string(&players).map_err(|e| worker::Error::RustError(e.to_string()))?;
     kv::put_roster_cached(kv_store, team_id, &json).await?;
 
     Ok(players)

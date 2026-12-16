@@ -1,4 +1,4 @@
-use worker::{event, Context, Env, Request, Response, Router};
+use worker::{Context, Env, Request, Response, Router, event};
 
 mod bingo;
 mod board;

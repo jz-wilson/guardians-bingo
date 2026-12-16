@@ -1,4 +1,3 @@
-
 use worker::{Date, Error};
 
 pub fn generate_token() -> worker::Result<String> {

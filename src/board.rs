@@ -1,5 +1,5 @@
 use crate::models::{Board, Cell, RosterPlayer};
-use crate::rng::{hash_seed, shuffle, XorShift64};
+use crate::rng::{XorShift64, hash_seed, shuffle};
 
 pub fn build_board(
     room_code: &str,

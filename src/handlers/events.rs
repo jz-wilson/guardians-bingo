@@ -12,10 +12,7 @@ pub async fn call(mut req: Request, ctx: RouteContext<()>) -> worker::Result<Res
         None => return Response::error("missing code", 400),
     };
 
-    let auth = req
-        .headers()
-        .get("Authorization")?
-        .unwrap_or_default();
+    let auth = req.headers().get("Authorization")?.unwrap_or_default();
     let bearer = auth.strip_prefix("Bearer ").unwrap_or("");
     if bearer.is_empty() {
         return Response::error("unauthorized", 401);
@@ -48,7 +45,11 @@ pub async fn call(mut req: Request, ctx: RouteContext<()>) -> worker::Result<Res
     }
 
     let pn_lower = body.player_name.to_lowercase();
-    if !meta.roster.iter().any(|p| p.name.to_lowercase() == pn_lower) {
+    if !meta
+        .roster
+        .iter()
+        .any(|p| p.name.to_lowercase() == pn_lower)
+    {
         return Response::error("unknown player_name", 400);
     }
 

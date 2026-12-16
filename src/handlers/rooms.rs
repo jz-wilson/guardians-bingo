@@ -3,15 +3,27 @@ use std::collections::{HashMap, HashSet};
 use serde::Deserialize;
 use worker::{Request, Response, RouteContext};
 
+use crate::handlers::roster;
 use crate::models::{Player, RoomMeta, RoomState, Status};
 use crate::{board, codes, kv, util};
-use crate::handlers::roster;
 
 fn default_event_types() -> Vec<String> {
     vec![
-        "single", "double", "triple", "home run", "strikeout",
-        "walk", "stolen base", "error", "double play", "hit by pitch",
-        "wild pitch", "passed ball", "sacrifice fly", "ground out", "fly out",
+        "single",
+        "double",
+        "triple",
+        "home run",
+        "strikeout",
+        "walk",
+        "stolen base",
+        "error",
+        "double play",
+        "hit by pitch",
+        "wild pitch",
+        "passed ball",
+        "sacrifice fly",
+        "ground out",
+        "fly out",
     ]
     .into_iter()
     .map(String::from)

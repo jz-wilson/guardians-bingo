@@ -1,4 +1,3 @@
-
 use worker::Error;
 
 pub const ALPHABET: &[u8] = b"ABCDEFGHJKMNPQRSTUVWXYZ23456789";

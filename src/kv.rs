@@ -10,7 +10,12 @@ fn kv_err(e: worker::kv::KvError) -> worker::Error {
 }
 
 pub async fn get_meta(kv: &KvStore, code: &str) -> worker::Result<Option<RoomMeta>> {
-    match kv.get(&format!("room:{}:meta", code)).text().await.map_err(kv_err)? {
+    match kv
+        .get(&format!("room:{}:meta", code))
+        .text()
+        .await
+        .map_err(kv_err)?
+    {
         None => Ok(None),
         Some(s) => serde_json::from_str(&s)
             .map(Some)
@@ -19,8 +24,7 @@ pub async fn get_meta(kv: &KvStore, code: &str) -> worker::Result<Option<RoomMet
 }
 
 pub async fn put_meta(kv: &KvStore, m: &RoomMeta) -> worker::Result<()> {
-    let json = serde_json::to_string(m)
-        .map_err(|e| worker::Error::RustError(e.to_string()))?;
+    let json = serde_json::to_string(m).map_err(|e| worker::Error::RustError(e.to_string()))?;
     kv.put(&format!("room:{}:meta", m.code), json)
         .map_err(kv_err)?
         .expiration_ttl(ROOM_TTL_SECS)
@@ -30,7 +34,12 @@ pub async fn put_meta(kv: &KvStore, m: &RoomMeta) -> worker::Result<()> {
 }
 
 pub async fn get_state(kv: &KvStore, code: &str) -> worker::Result<Option<RoomState>> {
-    match kv.get(&format!("room:{}:state", code)).text().await.map_err(kv_err)? {
+    match kv
+        .get(&format!("room:{}:state", code))
+        .text()
+        .await
+        .map_err(kv_err)?
+    {
         None => Ok(None),
         Some(s) => serde_json::from_str(&s)
             .map(Some)
@@ -39,8 +48,7 @@ pub async fn get_state(kv: &KvStore, code: &str) -> worker::Result<Option<RoomSt
 }
 
 pub async fn put_state(kv: &KvStore, code: &str, s: &RoomState) -> worker::Result<()> {
-    let json = serde_json::to_string(s)
-        .map_err(|e| worker::Error::RustError(e.to_string()))?;
+    let json = serde_json::to_string(s).map_err(|e| worker::Error::RustError(e.to_string()))?;
     kv.put(&format!("room:{}:state", code), json)
         .map_err(kv_err)?
         .expiration_ttl(ROOM_TTL_SECS)
