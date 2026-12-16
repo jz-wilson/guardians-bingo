@@ -14,13 +14,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust (stable)
-        uses: dtolnay/rust-toolchain@stable
+      # Installs the channel, components and targets pinned in rust-toolchain.toml.
+      - name: Install Rust (from rust-toolchain.toml)
+        run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: Format check
+        run: cargo fmt --check
+
+      - name: Clippy (host)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Clippy (wasm32)
+        run: cargo clippy --target wasm32-unknown-unknown --release -- -D warnings
+
       - name: Run tests
-        run: cargo test
+        run: cargo test --locked
+
+      - name: Build worker
+        run: |
+          cargo install -q worker-build --version 0.9.0 --locked
+          worker-build --release
 
   deploy:
     name: Deploy
@@ -30,10 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust (stable + wasm32)
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
+      # Installs the channel, components and targets pinned in rust-toolchain.toml.
+      - name: Install Rust (from rust-toolchain.toml)
+        run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
