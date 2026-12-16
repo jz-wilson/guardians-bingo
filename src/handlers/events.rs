@@ -88,10 +88,10 @@ pub async fn call(mut req: Request, ctx: RouteContext<()>) -> worker::Result<Res
     let existing: HashSet<String> = state.winners.iter().map(|w| w.player_id.clone()).collect();
     let mut new_winners: Vec<(String, String, [usize; 5])> = vec![];
     for (pid, player) in &state.players {
-        if !existing.contains(pid) {
-            if let Some(line) = bingo::winning_line(&player.marked_cells) {
-                new_winners.push((pid.clone(), player.name.clone(), line));
-            }
+        if !existing.contains(pid)
+            && let Some(line) = bingo::winning_line(&player.marked_cells)
+        {
+            new_winners.push((pid.clone(), player.name.clone(), line));
         }
     }
     for (pid, name, line) in &new_winners {

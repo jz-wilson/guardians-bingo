@@ -1,15 +1,15 @@
-use getrandom::getrandom;
+
 use worker::{Date, Error};
 
 pub fn generate_token() -> worker::Result<String> {
     let mut bytes = [0u8; 16];
-    getrandom(&mut bytes).map_err(|e| Error::RustError(e.to_string()))?;
+    getrandom::fill(&mut bytes).map_err(|e| Error::RustError(e.to_string()))?;
     Ok(hex::encode(bytes))
 }
 
 pub fn generate_id() -> worker::Result<String> {
     let mut bytes = [0u8; 8];
-    getrandom(&mut bytes).map_err(|e| Error::RustError(e.to_string()))?;
+    getrandom::fill(&mut bytes).map_err(|e| Error::RustError(e.to_string()))?;
     Ok(hex::encode(bytes))
 }
 
